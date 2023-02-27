@@ -47,7 +47,7 @@ fn default_relative_slippage() -> BigDecimal {
 /// # Panics
 ///
 /// This method panics if the config is invalid or on I/O errors.
-pub async fn load(path: &Path) -> super::BalancerConfig {
+pub async fn load(path: &Path) -> super::Config {
     let data = fs::read_to_string(path)
         .await
         .unwrap_or_else(|e| panic!("I/O error while reading {path:?}: {e:?}"));
@@ -57,7 +57,7 @@ pub async fn load(path: &Path) -> super::BalancerConfig {
     // Balancer SOR solver only supports mainnet.
     let contracts = contracts::Contracts::for_chain(eth::ChainId::Mainnet);
 
-    super::BalancerConfig {
+    super::Config {
         sor: dex::balancer::Config {
             endpoint: config.endpoint,
             vault: config
