@@ -210,6 +210,7 @@ async fn test() {
     let old_token_a = token_a.balance_of(admin).call().await.unwrap();
     let old_token_b = token_b.balance_of(admin).call().await.unwrap();
 
+    // Call /settle.
     setup::blockchain::wait_for(&web3, client.settle(SOLVER_NAME, solution_id)).await;
 
     // Assert.
