@@ -202,6 +202,7 @@ async fn test() {
         )
         .await;
 
+    // Assert that the solution is valid.
     assert_eq!(status, hyper::StatusCode::OK);
 
     let solution_id = solution.get("id").unwrap().as_str().unwrap();
@@ -213,7 +214,7 @@ async fn test() {
     // Call /settle.
     setup::blockchain::wait_for(&web3, client.settle(SOLVER_NAME, solution_id)).await;
 
-    // Assert.
+    // Assert that the settlement is valid.
     let new_balance = web3.eth().balance(solver_address, None).await.unwrap();
     let new_token_a = token_a.balance_of(admin).call().await.unwrap();
     let new_token_b = token_b.balance_of(admin).call().await.unwrap();
