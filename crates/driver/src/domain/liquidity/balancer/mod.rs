@@ -1,2 +1,1 @@
-pub mod stable;
-pub mod weighted;
+pub mod v2;
