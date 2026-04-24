@@ -23,7 +23,7 @@ flate2 = "1.0.30"
 futures = "0.3.30"
 gas-estimation = { git = "https://github.com/cowprotocol/gas-estimation", tag = "v0.7.3", features = ["web3_", "tokio_"] }
 hex = { version = "0.4.3", default-features = false }
-hex-literal = "0.4.1"
+hex-literal = "1.1.0"
 humantime = "2.1.0"
 humantime-serde = "1.1.1"
 hyper = "0.14.29"
