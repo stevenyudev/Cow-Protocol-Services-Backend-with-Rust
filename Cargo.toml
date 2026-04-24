@@ -99,7 +99,7 @@ time = "0.3.37"
 tiny-keccak = "2.0.2"
 tower = "0.4"
 tower-http = "0.4"
-tracing-opentelemetry = "0.31"
+tracing-opentelemetry = "0.32"
 tracing-serde = "0.2"
 vergen = "8"
 
